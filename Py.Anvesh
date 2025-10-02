@@ -1,0 +1,29 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import plotly.express as px
+
+# Load data
+df = pd.read_csv(' data/your_dataset.csv')
+print(df.head())
+print(df.describe())
+
+# Distribution with seaborn
+sns.histplot(df['feature'])
+plt.show()
+
+# Boxplot
+sns.boxplot(x=df['feature'])
+plt.show()
+
+# Correlation heatmap
+sns.heatmap(df.corr(), annot=True)
+plt.show()
+
+# Pairplot
+sns.pairplot(df)
+plt.show()
+
+# Interactive plotly scatter
+fig = px.scatter(df, x='feature1', y='feature2')
+fig.show()
